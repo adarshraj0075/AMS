@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "id": "1759292698682",
+      "email": "admin@example.com",
+      "password": "$2a$10$bIN4S4YTSPAoKMfLsYfa.O1DrM.w3b2b8jvirRFNNn9oWt9vuQcRi",
+      "role": "admin",
+      "createdAt": "2025-10-01T04:24:58.682Z"
+    },
+    {
+      "id": "1759292707647",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "$2a$10$Pd/3gE1BmoLRcnyYVwdCSu8WaEqwu25MNiMnHSUkPyhUlZm7xpEFy",
+      "role": "admin",
+      "createdAt": "2025-10-01T04:25:07.647Z"
+    },
+    {
+      "id": "1759299853147",
+      "name": "adars",
+      "email": "xyz@gmail.com",
+      "password": "$2a$10$.BCkxILVllk08ocuSA6k1uw669ou2TVu9RZZuth7lX0JvFdixZLIi",
+      "role": "admin",
+      "createdAt": "2025-10-01T06:24:13.147Z"
+    }
+  ],
+  "agents": [
+    {
+      "id": "1759300191245",
+      "name": "test",
+      "email": "abc@gmail.com",
+      "mobileNumber": "1234567890",
+      "password": "$2a$10$4IbFranRXrju5SfM/euqUe46zPFj9pjJcMyrFQcZxfTH6K4q6eU1m",
+      "isActive": true,
+      "createdAt": "2025-10-01T06:29:51.245Z"
+    }
+  ],
+  "lists": []
+}

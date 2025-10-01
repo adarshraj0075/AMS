@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Backend Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .form-group { margin: 10px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input { padding: 8px; width: 300px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>Direct Backend Connection Test</h1>
+    
+    <h2>Test 1: Backend Direct Connection</h2>
+    <button onclick="testBackendDirect()">Test Backend (Port 5001)</button>
+    
+    <h2>Test 2: Frontend Proxy Test</h2>
+    <button onclick="testFrontendProxy()">Test Frontend Proxy (Port 3000)</button>
+    
+    <div id="result" class="result" style="display: none;"></div>
+
+    <script>
+        async function testBackendDirect() {
+            try {
+                console.log('Testing direct backend connection...');
+                const response = await fetch('http://localhost:5001/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Direct Test User',
+                        email: 'direct@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                showResult(`Backend Direct: ${response.status} - ${JSON.stringify(data)}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                showResult(`Backend Direct Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testFrontendProxy() {
+            try {
+                console.log('Testing frontend proxy...');
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Proxy Test User',
+                        email: 'proxy@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                showResult(`Frontend Proxy: ${response.status} - ${JSON.stringify(data)}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                showResult(`Frontend Proxy Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.style.display = 'block';
+            resultDiv.style.backgroundColor = type === 'success' ? '#d4edda' : '#f8d7da';
+            resultDiv.style.borderColor = type === 'success' ? '#c3e6cb' : '#f5c6cb';
+        }
+    </script>
+</body>
+</html>
